@@ -1,0 +1,100 @@
+AbleConnect – Service Booking Platform
+Overview
+
+AbleConnect is a Flask-based service booking platform designed to connect users with verified service providers. The system supports booking management, provider discovery, coupon discounts, feedback collection, analytics, and role-based administration. It is backed by a MySQL database and follows an ER model consisting of Users, Providers, Services, Bookings, Coupons, Feedback, Beneficiaries, and Admins.
+
+Features
+User Management
+User Registration & Login
+Secure password hashing using BCrypt
+Session-based authentication
+Logout functionality
+Service Discovery
+Browse available services
+View registered service providers
+Search service categories
+Booking System
+Create service bookings
+Select provider and service type
+Choose date and time slot
+Coupon-based discounts
+Duplicate booking prevention
+Booking status tracking (Pending / Confirmed)
+Feedback System
+Submit ratings and reviews
+One feedback per booking restriction
+Provider performance evaluation
+Admin Panel
+Manage users
+Manage providers
+View bookings
+Update booking status
+Delete users/providers
+Dashboard analytics
+Analytics Module
+User booking statistics
+Revenue analytics
+Provider rating analysis
+PwD vs Non-PwD user statistics
+Role-Based Access Control
+SuperAdmin
+Operations Admin
+Support Admin
+
+Each role has different permissions for managing users, bookings, providers, and feedback.
+
+Technology Stack
+Component	Technology
+Backend	Flask
+Database	MySQL
+Authentication	BCrypt
+Language	Python
+Frontend	HTML, CSS, JavaScript
+API Format	JSON
+
+The project is implemented using Flask and MySQL integration.
+
+Database Design
+
+The database contains the following core entities:
+
+Users
+
+Stores customer information and authentication details.
+
+Provider
+
+Stores service provider details including:
+
+Name
+Service Area
+Verification Status
+Service_Type
+
+Stores available services and pricing.
+
+Booking
+
+Central entity that connects:
+
+Users
+Providers
+Services
+Coupons
+Coupon
+
+Stores discount codes and expiry information.
+
+Feedback
+
+Stores ratings and reviews for completed bookings.
+
+Beneficiary
+
+Stores beneficiary information associated with bookings.
+
+Admin
+
+Stores administrative users and roles.
+
+The ER Diagram illustrates the relationships between these entities including one-to-many and many-to-many mappings.

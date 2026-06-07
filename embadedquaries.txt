@@ -1,0 +1,38 @@
+query = "SELECT user_id FROM Users WHERE user_id = %s"
+query = "SELECT provider_id FROM Provider WHERE provider_id = %s"
+query = "SELECT service_type_id FROM Service_Type WHERE service_type_id = %s"
+insert_query = """
+INSERT INTO Booking
+(user_id, provider_id, service_type_id,
+ service_date, time_slot, pickup_location,
+ drop_location, total_amount, status)
+VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+"""
+query = "SELECT * FROM Booking WHERE user_id = %s"
+query = """
+SELECT name, COUNT(booking_id)
+FROM Users
+LEFT JOIN Booking
+ON Users.user_id = Booking.user_id
+GROUP BY Users.user_id
+"""
+query = "SELECT * FROM Provider WHERE provider_id = %s"
+query = "SELECT * FROM Service_Type WHERE service_type_id = %s"
+
+query = "SELECT * FROM Coupon WHERE code = %s AND expiry_date >= CURDATE()"
+insert_query = """
+INSERT INTO Feedback (booking_id, rating, review_text)
+VALUES (%s, %s, %s)
+"""
+query = """
+SELECT f.*
+FROM Feedback f
+JOIN Booking b ON f.booking_id = b.booking_id
+WHERE b.provider_id = %s
+"""
+insert_query = """
+INSERT INTO Beneficiary (booking_id, name, age, gender, relation_to_user)
+VALUES (%s, %s, %s, %s, %s)
+"""
+update_query = "UPDATE Booking SET status = %s WHERE booking_id = %s"
+delete_query = "DELETE FROM Booking WHERE booking_id = %s"
